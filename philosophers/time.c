@@ -12,13 +12,18 @@ void	precise_sleep(long milliseconds)
 {
 	long	start;
 	long	current;
+	long	remaining;
 
 	start = get_time();
 	while (1)
 	{
 		current = get_time();
-		if (current - start >= milliseconds)
+		remaining = milliseconds - (current - start);
+		if (remaining <= 0)
 			break;
-		usleep(500);
+		if (remaining > 1)
+			usleep(500);
+		else
+			usleep(100);
 	}
 }

@@ -35,6 +35,10 @@ typedef struct s_program
 	pthread_mutex_t	dead_lk;
 	pthread_mutex_t	meal_lk;
 	t_philo			*philos;
+	int				forks_init;
+	int				write_init;
+	int				dead_init;
+	int				meal_init;
 }	t_program;
 
 /* Main functions */

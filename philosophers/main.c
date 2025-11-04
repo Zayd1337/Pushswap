@@ -15,6 +15,11 @@ int	validate_args(int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
+		if (!argv[i][0])
+		{
+			printf("Error: Empty argument\n");
+			return (0);
+		}
 		j = 0;
 		while (argv[i][j])
 		{

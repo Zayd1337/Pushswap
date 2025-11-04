@@ -7,19 +7,27 @@ int	init_mutexes(t_program *program)
 	program->forks = malloc(sizeof(pthread_mutex_t) * program->philo_count);
 	if (!program->forks)
 		return (0);
+	program->forks_init = 0;
+	program->write_init = 0;
+	program->dead_init = 0;
+	program->meal_init = 0;
 	i = 0;
 	while (i < program->philo_count)
 	{
 		if (pthread_mutex_init(&program->forks[i], NULL) != 0)
 			return (0);
+		program->forks_init = i + 1;
 		i++;
 	}
 	if (pthread_mutex_init(&program->write_lk, NULL) != 0)
 		return (0);
+	program->write_init = 1;
 	if (pthread_mutex_init(&program->dead_lk, NULL) != 0)
 		return (0);
+	program->dead_init = 1;
 	if (pthread_mutex_init(&program->meal_lk, NULL) != 0)
 		return (0);
+	program->meal_init = 1;
 	return (1);
 }
 
