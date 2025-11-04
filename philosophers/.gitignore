@@ -1,0 +1,4 @@
+*.o
+philo
+*.dSYM/
+.DS_Store
